@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAppContext } from '../context/AppContext';
-import { getModelMetrics, getEvalData } from '../services/api';
+import { getModelMetrics, getEvalData, getExperimentResults } from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import MetricCard from '../components/MetricCard';
@@ -11,6 +11,9 @@ export const ModelPerformance: React.FC = () => {
   const { selectedDataset } = useAppContext();
   const [metrics, setMetrics] = useState<any>(null);
   const [evalData, setEvalData] = useState<any[]>([]);
+  const [comparison, setComparison] = useState<any[]>([]);
+  const [ablation, setAblation] = useState<any[]>([]);
+  const [robustness, setRobustness] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -21,11 +24,23 @@ export const ModelPerformance: React.FC = () => {
       try {
         setLoading(true);
         setError(null);
-        const [metRes, evRes] = await Promise.all([
+        const [metRes, evRes, comparisonRes, ablationRes, robustnessRes] = await Promise.all([
           getModelMetrics(),
-          getEvalData(selectedDataset)
+          getEvalData(selectedDataset),
+          getExperimentResults('model_comparison').catch(() => null),
+          getExperimentResults('ablation').catch(() => null),
+          getExperimentResults('robustness').catch(() => null),
         ]);
         setMetrics(metRes.datasets[selectedDataset]);
+        setComparison(
+          (comparisonRes?.results || []).filter((row: any) => row.dataset === selectedDataset)
+        );
+        setAblation(
+          (ablationRes?.results || []).filter((row: any) => row.dataset === selectedDataset)
+        );
+        setRobustness(
+          (robustnessRes?.results || []).filter((row: any) => row.dataset === selectedDataset)
+        );
         
         const scatterPoints = evRes.actual.map((act: number, i: number) => ({
           actual: act,
@@ -100,6 +115,50 @@ export const ModelPerformance: React.FC = () => {
           description="Proportion of variance explained"
         />
       </div>
+
+      {(comparison.length > 0 || ablation.length > 0 || robustness.length > 0) && (
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          {comparison.length > 0 && (
+            <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl overflow-x-auto">
+              <h3 className="text-lg font-medium text-slate-200 mb-4">Model Comparison</h3>
+              <table className="w-full text-sm text-left text-slate-300">
+                <thead><tr className="text-slate-400"><th>Model</th><th>MAE</th><th>RMSE</th><th>R²</th><th>NASA</th></tr></thead>
+                <tbody>{comparison.map((row) => (
+                  <tr key={row.model} className="border-t border-slate-800">
+                    <td className="py-2">{row.model}</td><td>{row.test_mae}</td><td>{row.test_rmse}</td><td>{row.test_r2}</td><td>{row.test_nasa_score}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          )}
+          {ablation.length > 0 && (
+            <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl overflow-x-auto">
+              <h3 className="text-lg font-medium text-slate-200 mb-4">Rolling-Feature Ablation</h3>
+              <table className="w-full text-sm text-left text-slate-300">
+                <thead><tr className="text-slate-400"><th>Features</th><th>MAE</th><th>RMSE</th><th>R²</th><th>NASA</th></tr></thead>
+                <tbody>{ablation.map((row) => (
+                  <tr key={row.feature_config} className="border-t border-slate-800">
+                    <td className="py-2">{row.feature_config}</td><td>{row.test_mae}</td><td>{row.test_rmse}</td><td>{row.test_r2}</td><td>{row.test_nasa_score}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          )}
+          {robustness.length > 0 && (
+            <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl overflow-x-auto xl:col-span-2">
+              <h3 className="text-lg font-medium text-slate-200 mb-4">Sensor Robustness</h3>
+              <table className="w-full text-sm text-left text-slate-300">
+                <thead><tr className="text-slate-400"><th>Corruption</th><th>Level</th><th>MAE</th><th>RMSE</th><th>R²</th><th>NASA</th></tr></thead>
+                <tbody>{robustness.map((row, i) => (
+                  <tr key={`${row.corruption_type}-${row.level}-${i}`} className="border-t border-slate-800">
+                    <td className="py-2">{row.corruption_type}</td><td>{row.level}</td><td>{row.test_mae}</td><td>{row.test_rmse}</td><td>{row.test_r2}</td><td>{row.test_nasa_score}</td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-slate-900/50 border border-slate-800 p-6 rounded-xl">

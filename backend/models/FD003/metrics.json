@@ -2,27 +2,57 @@
   "dataset_id": "FD003",
   "model_type": "xgboost",
   "validation": {
-    "mae": 10.383,
-    "rmse": 15.4571,
-    "r2": 0.8578,
-    "mean_error": -0.8565,
-    "std_error": 15.4334,
-    "median_error": -1.9318,
-    "max_overestimate": 72.0665,
-    "max_underestimate": -51.2848
+    "mae": 10.4705,
+    "rmse": 15.515,
+    "r2": 0.8567,
+    "nasa_score": 36911.8398,
+    "mean_error": -0.8805,
+    "std_error": 15.49,
+    "median_error": -2.0188,
+    "max_overestimate": 71.3126,
+    "max_underestimate": -51.7075
   },
   "test": {
-    "mae": 16.2035,
-    "rmse": 21.2699,
-    "r2": 0.736,
-    "mean_error": 5.4652,
-    "std_error": 20.5558,
-    "median_error": 3.4122,
-    "max_overestimate": 60.7049,
-    "max_underestimate": -35.2865
+    "mae": 15.4657,
+    "rmse": 20.5105,
+    "r2": 0.7545,
+    "nasa_score": 1603.5149,
+    "mean_error": 5.1272,
+    "std_error": 19.8593,
+    "median_error": 2.4421,
+    "max_overestimate": 64.0128,
+    "max_underestimate": -36.5195
+  },
+  "test_raw_supplied_labels": {
+    "mae": 15.4657,
+    "rmse": 20.5105,
+    "r2": 0.7545,
+    "nasa_score": 1603.5149,
+    "mean_error": 5.1272,
+    "std_error": 19.8593,
+    "median_error": 2.4421,
+    "max_overestimate": 64.0128,
+    "max_underestimate": -36.5195
+  },
+  "test_capped_at_125": {
+    "mae": 13.9394,
+    "rmse": 19.4037,
+    "r2": 0.7546,
+    "nasa_score": 1558.9321,
+    "mean_error": 6.6872,
+    "std_error": 18.2149,
+    "median_error": 2.4421,
+    "max_overestimate": 64.0128,
+    "max_underestimate": -31.789
+  },
+  "evaluation_protocol": {
+    "validation": "engine-level 20% holdout; all held-out cycles",
+    "test": "last observed test cycle per engine",
+    "target_definition": "raw supplied test RUL and separately capped at 125",
+    "random_seed": 42
   },
   "n_train_samples": 20012,
   "n_val_samples": 4708,
   "n_test_engines": 100,
-  "training_time_seconds": 4.73
+  "training_time_seconds": 2.03
 }

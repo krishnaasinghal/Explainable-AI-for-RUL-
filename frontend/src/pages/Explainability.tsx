@@ -48,6 +48,13 @@ export const Explainability: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-3 bg-slate-900/50 border border-slate-800 p-4 rounded-xl">
+          <p className="text-xs text-slate-400">
+            SHAP values are model attributions, not proof of physical causation.
+            Correlated sensor features may make individual rankings ambiguous;
+            synthetic sensor perturbations may create unrealistic combinations.
+          </p>
+        </div>
         
         <div className="lg:col-span-2 bg-slate-900/50 border border-slate-800 p-6 rounded-xl">
           <h3 className="text-lg font-medium text-slate-200 mb-6">Feature Importance (Top 15)</h3>

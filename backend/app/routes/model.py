@@ -1,6 +1,9 @@
 """
 Model routes — metrics, health check.
 """
+import json
+from pathlib import Path
+
 from fastapi import APIRouter, HTTPException
 from app.config import DATASET_IDS
 from app.services.prediction_service import (
@@ -10,6 +13,28 @@ from app.services.prediction_service import (
 )
 
 router = APIRouter(tags=["model"])
+
+
+RESULTS_DIR = Path(__file__).resolve().parents[3] / "results"
+
+
+def read_experiment(kind: str) -> dict:
+    allowed = {
+        "model_comparison": "model_comparison/model_comparison.json",
+        "ablation": "ablation/ablation.json",
+        "robustness": "robustness/robustness.json",
+        "explainability": "explainability/explainability.json",
+    }
+    if kind not in allowed:
+        raise HTTPException(status_code=404, detail="Unknown experiment type")
+    path = RESULTS_DIR / allowed[kind]
+    if not path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail=f"No {kind} experiment results available",
+        )
+    with path.open() as handle:
+        return json.load(handle)
 
 
 @router.get("/health")
@@ -39,3 +64,9 @@ def model_eval_data(dataset_id: str):
         return get_eval_data(dataset_id)
     except FileNotFoundError as e:
         raise HTTPException(status_code=404, detail=str(e))
+
+
+@router.get("/experiments/{kind}")
+def experiment_results(kind: str):
+    """Return a whitelisted structured research experiment result file."""
+    return read_experiment(kind)

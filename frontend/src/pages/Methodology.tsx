@@ -1,5 +1,5 @@
 import React from 'react';
-import { Book, Database, Cog, Cpu, Share2, LineChart } from 'lucide-react';
+import { Database, Cog, Cpu, Share2 } from 'lucide-react';
 
 export const Methodology: React.FC = () => {
   return (
@@ -27,7 +27,7 @@ export const Methodology: React.FC = () => {
             <h2 className="text-xl font-semibold text-slate-200">2. RUL Label Generation & Preprocessing</h2>
           </div>
           <p className="text-slate-400 leading-relaxed text-sm">
-            Remaining Useful Life (RUL) is calculated in reverse from the final failure cycle. We apply piecewise linear degradation modeling, capping the maximum RUL (e.g., at 125 cycles) because degradation is not discernible in the early stages of an engine's life. Sensor readings are normalized using Min-Max scaling to ensure equal weighting across features with different units.
+            Training RUL is calculated as final engine cycle minus current cycle and capped at 125 cycles. Supplied test RUL labels are preserved in raw form and are also evaluated after capping at 125. Engine IDs are split 80/20 with seed 42 before low-variance feature identification or Min-Max scaling. Rolling features are generated only within each engine trajectory.
           </p>
         </div>
 

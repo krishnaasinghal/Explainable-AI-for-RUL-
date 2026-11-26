@@ -1,0 +1,114 @@
+{
+  "FD001": {
+    "dataset_id": "FD001",
+    "model_type": "xgboost",
+    "validation": {
+      "mae": 11.5331,
+      "rmse": 16.3207,
+      "r2": 0.8469,
+      "mean_error": -0.6436,
+      "std_error": 16.308,
+      "median_error": -2.0758,
+      "max_overestimate": 64.3716,
+      "max_underestimate": -63.8848
+    },
+    "test": {
+      "mae": 14.202,
+      "rmse": 19.5158,
+      "r2": 0.7794,
+      "mean_error": 2.3063,
+      "std_error": 19.3791,
+      "median_error": 0.6846,
+      "max_overestimate": 55.0808,
+      "max_underestimate": -50.9137
+    },
+    "n_train_samples": 16561,
+    "n_val_samples": 4070,
+    "n_test_engines": 100,
+    "training_time_seconds": 4.41
+  },
+  "FD002": {
+    "dataset_id": "FD002",
+    "model_type": "xgboost",
+    "validation": {
+      "mae": 14.4969,
+      "rmse": 19.7944,
+      "r2": 0.7756,
+      "mean_error": 2.9292,
+      "std_error": 19.5765,
+      "median_error": -0.5225,
+      "max_overestimate": 84.3713,
+      "max_underestimate": -75.6977
+    },
+    "test": {
+      "mae": 20.7436,
+      "rmse": 28.9232,
+      "r2": 0.7108,
+      "mean_error": -6.065,
+      "std_error": 28.2801,
+      "median_error": -1.3182,
+      "max_overestimate": 62.2001,
+      "max_underestimate": -93.169
+    },
+    "n_train_samples": 43464,
+    "n_val_samples": 10295,
+    "n_test_engines": 259,
+    "training_time_seconds": 10.78
+  },
+  "FD003": {
+    "dataset_id": "FD003",
+    "model_type": "xgboost",
+    "validation": {
+      "mae": 10.383,
+      "rmse": 15.4571,
+      "r2": 0.8578,
+      "mean_error": -0.8565,
+      "std_error": 15.4334,
+      "median_error": -1.9318,
+      "max_overestimate": 72.0665,
+      "max_underestimate": -51.2848
+    },
+    "test": {
+      "mae": 16.2035,
+      "rmse": 21.2699,
+      "r2": 0.736,
+      "mean_error": 5.4652,
+      "std_error": 20.5558,
+      "median_error": 3.4122,
+      "max_overestimate": 60.7049,
+      "max_underestimate": -35.2865
+    },
+    "n_train_samples": 20012,
+    "n_val_samples": 4708,
+    "n_test_engines": 100,
+    "training_time_seconds": 4.73
+  },
+  "FD004": {
+    "dataset_id": "FD004",
+    "model_type": "xgboost",
+    "validation": {
+      "mae": 14.0728,
+      "rmse": 19.7487,
+      "r2": 0.7663,
+      "mean_error": -2.4517,
+      "std_error": 19.5959,
+      "median_error": -3.4025,
+      "max_overestimate": 81.9441,
+      "max_underestimate": -84.455
+    },
+    "test": {
+      "mae": 22.9567,
+      "rmse": 30.4,
+      "r2": 0.6891,
+      "mean_error": -7.4502,
+      "std_error": 29.4729,
+      "median_error": -1.0923,
+      "max_overestimate": 67.5147,
+      "max_underestimate": -98.1665
+    },
+    "n_train_samples": 49496,
+    "n_val_samples": 11753,
+    "n_test_engines": 248,
+    "training_time_seconds": 11.5
+  }
+}

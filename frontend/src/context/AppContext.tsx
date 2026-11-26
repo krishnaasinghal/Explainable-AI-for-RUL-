@@ -24,7 +24,7 @@ export const AppProvider: React.FC<{children: React.ReactNode}> = ({ children })
         const res = await checkHealth();
         if (res.status === 'ok') {
           setBackendStatus('connected');
-          setModelStatus('loaded');
+          setModelStatus(res.modelLoaded ? 'loaded' : 'error');
         } else {
           setBackendStatus('connected');
           setModelStatus('error');

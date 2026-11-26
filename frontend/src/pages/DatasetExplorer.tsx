@@ -75,6 +75,18 @@ export const DatasetExplorer: React.FC = () => {
             <div className="text-slate-400 text-xs uppercase">Sensors</div>
             <div className="text-2xl font-bold text-slate-200">{info.n_sensors}</div>
           </div>
+          <div className="bg-slate-900/50 border border-slate-800 p-4 rounded-xl text-center">
+            <div className="text-slate-400 text-xs uppercase">Train Engines</div>
+            <div className="text-2xl font-bold text-slate-200">{info.n_train_engines}</div>
+          </div>
+          <div className="bg-slate-900/50 border border-slate-800 p-4 rounded-xl text-center">
+            <div className="text-slate-400 text-xs uppercase">Test Engines</div>
+            <div className="text-2xl font-bold text-slate-200">{info.n_test_engines}</div>
+          </div>
+          <div className="bg-slate-900/50 border border-slate-800 p-4 rounded-xl text-center">
+            <div className="text-slate-400 text-xs uppercase">Operating Conditions / Fault Modes</div>
+            <div className="text-lg font-bold text-slate-200">{info.operating_conditions} / {info.fault_modes?.join(', ')}</div>
+          </div>
         </div>
       )}
 

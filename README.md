@@ -12,6 +12,17 @@ An end-to-end predictive maintenance research prototype that estimates aircraft 
 - Model performance metrics and evaluation plots
 - FastAPI endpoints with interactive OpenAPI documentation
 
+## Raw Dataset Counts
+
+Counts below are verified from the text files:
+
+| Subset | Train engines | Test engines | Train records | Test records |
+|---|---:|---:|---:|---:|
+| FD001 | 100 | 100 | 20,631 | 13,096 |
+| FD002 | 260 | 259 | 53,759 | 33,991 |
+| FD003 | 100 | 100 | 24,720 | 16,596 |
+| FD004 | 249 | 248 | 61,249 | 41,214 |
+
 ## Requirements
 
 - Python 3.10 or later
@@ -85,6 +96,22 @@ frontend/
 .env.example           Example frontend API URL
 README.md
 ```
+
+## Updated Experimental Results
+
+The following are newly retrained primary-XGBoost results using the corrected
+engine-level 80/20 split, seed 42, and raw supplied test RUL labels:
+
+| Subset | Test MAE | Test RMSE | Test R² |
+|---|---:|---:|---:|
+| FD001 | 14.7241 | 20.1067 | 0.7659 |
+| FD002 | 20.7099 | 28.9916 | 0.7094 |
+| FD003 | 15.4657 | 20.5105 | 0.7545 |
+| FD004 | 22.9406 | 30.6105 | 0.6848 |
+
+Model comparison, ablation, robustness, and SHAP-seed stability results are
+stored in `results/`. Historical pre-correction metrics are archived under
+`docs/archive/` and are not silently replaced.
 
 ## Machine-learning pipeline
 

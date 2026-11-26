@@ -32,7 +32,7 @@ OP_SETTING_COLUMNS = [f"op_setting_{i}" for i in range(1, 4)]
 RUL_CAP = 125
 
 # Rolling window sizes for feature engineering
-WINDOW_SIZES = [5, 10, 20]
+WINDOW_SIZES = [5, 10]
 
 # Train/validation split ratio (engine-level)
 VALIDATION_SPLIT = 0.2

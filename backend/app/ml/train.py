@@ -16,7 +16,7 @@ from sklearn.ensemble import RandomForestRegressor
 # Add backend dir to path so imports work when run as script
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from app.config import MODELS_DIR, DATASET_IDS, RANDOM_STATE
+from app.config import MODELS_DIR, DATASET_IDS, RANDOM_STATE, RUL_CAP
 from app.ml.preprocess import preprocess_pipeline, preprocess_test_data
 from app.ml.features import build_features, get_last_cycle_features
 from app.ml.evaluate import evaluate_model, save_metrics
@@ -137,8 +137,10 @@ def train_dataset(dataset_id: str, model_type: str = "xgboost") -> dict:
     # Align predictions with ground truth
     test_engine_ids = test_last["unit_id"].values
     y_test_true = rul_true.loc[test_engine_ids].values
+    y_test_capped = np.clip(y_test_true, 0, RUL_CAP)
 
     test_metrics = evaluate_model(y_test_true, test_preds)
+    test_metrics_capped = evaluate_model(y_test_capped, test_preds)
     print(f"  MAE:  {test_metrics['mae']:.2f}")
     print(f"  RMSE: {test_metrics['rmse']:.2f}")
     print(f"  R2:   {test_metrics['r2']:.4f}")
@@ -163,6 +165,8 @@ def train_dataset(dataset_id: str, model_type: str = "xgboost") -> dict:
         "constant_columns": constant_cols,
         "n_features": len(all_feature_cols),
         "model_type": model_type,
+        "window_sizes": [5, 10],
+        "preprocessing": metadata,
     }
     with open(model_dir / "features.json", "w") as f:
         json.dump(feature_meta, f, indent=2)
@@ -173,6 +177,14 @@ def train_dataset(dataset_id: str, model_type: str = "xgboost") -> dict:
         "model_type": model_type,
         "validation": val_metrics,
         "test": test_metrics,
+        "test_raw_supplied_labels": test_metrics,
+        "test_capped_at_125": test_metrics_capped,
+        "evaluation_protocol": {
+            "validation": "engine-level 20% holdout; all held-out cycles",
+            "test": "last observed test cycle per engine",
+            "target_definition": "raw supplied test RUL and separately capped at 125",
+            "random_seed": RANDOM_STATE,
+        },
         "n_train_samples": len(X_train),
         "n_val_samples": len(X_val),
         "n_test_engines": len(test_preds),
@@ -183,6 +195,7 @@ def train_dataset(dataset_id: str, model_type: str = "xgboost") -> dict:
     # Save evaluation data for plots
     eval_data = {
         "actual": y_test_true.tolist(),
+        "actual_capped_at_125": y_test_capped.tolist(),
         "predicted": test_preds.tolist(),
         "engine_ids": test_engine_ids.tolist(),
         "errors": (test_preds - y_test_true).tolist(),

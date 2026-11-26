@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Activity, Database, BarChart2, BookOpen, AlertCircle, FileText, Share2, Server, DatabaseZap } from 'lucide-react';
+import { LayoutDashboard, Activity, Database, BarChart2, BookOpen, FileText, Share2, Server, DatabaseZap } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 
 export const Sidebar: React.FC = () => {

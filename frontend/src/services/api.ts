@@ -19,6 +19,7 @@ export const getSensorData = (id: string, eid: string) => fetchAPI(`/api/dataset
 export const getSensorDetail = (id: string, eid: string, sid: string) => fetchAPI(`/api/datasets/${id}/engines/${eid}/sensors/${sid}`);
 export const getSHAPExplanation = (id: string, eid: string) => fetchAPI(`/api/datasets/${id}/engines/${eid}/shap`);
 export const getModelMetrics = () => fetchAPI('/api/model/metrics');
+export const getExperimentResults = (kind: string) => fetchAPI(`/api/experiments/${kind}`);
 export const getEvalData = (id: string) => fetchAPI(`/api/model/metrics/${id}/eval_data`);
 export const getDatasetData = (id: string, page = 1, pageSize = 50, engineId?: string) => {
   let url = `/api/datasets/${id}/data?page=${page}&page_size=${pageSize}`;

@@ -15,6 +15,7 @@ from sklearn.preprocessing import MinMaxScaler
 from pathlib import Path
 import joblib
 import json
+from sklearn.model_selection import train_test_split
 
 from app.config import (
     DATA_DIR, MODELS_DIR, COLUMN_NAMES, SENSOR_COLUMNS,
@@ -137,13 +138,13 @@ def split_engines(
     Returns:
         (train_df, val_df)
     """
-    engine_ids = df["unit_id"].unique()
-    np.random.seed(seed)
-    np.random.shuffle(engine_ids)
-
-    n_val = max(1, int(len(engine_ids) * val_ratio))
-    val_ids = engine_ids[:n_val]
-    train_ids = engine_ids[n_val:]
+    engine_ids = np.sort(df["unit_id"].unique())
+    train_ids, val_ids = train_test_split(
+        engine_ids,
+        test_size=val_ratio,
+        random_state=seed,
+        shuffle=True,
+    )
 
     train_df = df[df["unit_id"].isin(train_ids)].copy()
     val_df = df[df["unit_id"].isin(val_ids)].copy()
@@ -180,26 +181,25 @@ def preprocess_pipeline(dataset_id: str) -> dict:
     print(f"Preprocessing {dataset_id}")
     print(f"{'='*60}")
 
-    # Load training data
-    train_df = load_dataset(dataset_id, "train")
-    print(f"Loaded training data: {train_df.shape}")
+    # Load raw training data, then split engines before fitting preprocessing objects
+    raw_train_df = load_dataset(dataset_id, "train")
+    print(f"Loaded training data: {raw_train_df.shape}")
 
-    # Compute RUL labels
-    train_df = compute_rul(train_df)
-    print(f"RUL computed. Range: {train_df['rul'].min()} - {train_df['rul'].max()}")
-
-    # Identify constant columns
-    constant_cols = identify_constant_columns(train_df)
-    print(f"Constant/near-constant columns: {constant_cols}")
-
-    # Get feature columns
-    feature_cols = get_feature_columns(train_df, constant_cols)
-    print(f"Feature columns ({len(feature_cols)}): {feature_cols}")
-
-    # Split by engine
-    train_split, val_split = split_engines(train_df)
+    train_split, val_split = split_engines(raw_train_df)
     print(f"Train engines: {train_split['unit_id'].nunique()}, "
           f"Val engines: {val_split['unit_id'].nunique()}")
+
+    # Fit constant-column selection only on training engines
+    constant_cols = identify_constant_columns(train_split)
+    print(f"Constant/near-constant columns: {constant_cols}")
+
+    feature_cols = get_feature_columns(train_split, constant_cols)
+    print(f"Feature columns ({len(feature_cols)}): {feature_cols}")
+
+    # Compute RUL only after the engine-level partition is fixed
+    train_split = compute_rul(train_split)
+    val_split = compute_rul(val_split)
+    print(f"RUL computed. Range: {train_split['rul'].min()} - {train_split['rul'].max()}")
 
     # Fit scaler on training split only
     scaler = fit_scaler(train_split, feature_cols)
@@ -219,6 +219,12 @@ def preprocess_pipeline(dataset_id: str) -> dict:
         "feature_columns": feature_cols,
         "constant_columns": constant_cols,
         "rul_cap": RUL_CAP,
+        "validation_split": VALIDATION_SPLIT,
+        "random_seed": RANDOM_STATE,
+        "train_engine_ids": sorted(int(v) for v in train_split["unit_id"].unique()),
+        "val_engine_ids": sorted(int(v) for v in val_split["unit_id"].unique()),
+        "preprocessing_fitted_on": "training_engine_ids_only",
+        "scaler": "MinMaxScaler",
     }
 
     return {

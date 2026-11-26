@@ -1,0 +1,53 @@
+dataset,model,corruption_type,level,severity,seed,missing_treatment,test_mae,test_rmse,test_r2,test_nasa_score,test_capped_mae,test_capped_nasa_score
+FD001,xgboost,gaussian,clean,0.0,42,none,14.7241,20.1067,0.7659,1102.2573,13.6541,1060.4647
+FD001,xgboost,gaussian,low,0.01,42,none,14.6583,19.7566,0.774,995.012,13.5883,955.6392
+FD001,xgboost,gaussian,medium,0.05,42,none,14.4519,19.4432,0.7811,1079.6665,13.3819,1041.7922
+FD001,xgboost,gaussian,high,0.1,42,none,13.9552,19.0835,0.7891,1064.3233,12.8852,1023.3325
+FD001,xgboost,dropout,5%,0.05,42,engine-local forward fill followed by 0.0 for leading missing values,14.6363,20.1088,0.7658,1434.4622,13.5663,1397.2558
+FD001,xgboost,dropout,10%,0.1,42,engine-local forward fill followed by 0.0 for leading missing values,15.0346,20.708,0.7517,1779.9565,13.9691,1743.395
+FD001,xgboost,dropout,20%,0.2,42,engine-local forward fill followed by 0.0 for leading missing values,14.9798,20.6984,0.7519,1531.1529,13.9458,1484.7306
+FD001,xgboost,individual_sensor_failure,sensor_2,1.0,42,fitted MinMax training minimum for failed sensor,16.9035,22.1046,0.7171,4838.3457,15.8335,4802.7045
+FD001,xgboost,individual_sensor_failure,sensor_3,1.0,42,fitted MinMax training minimum for failed sensor,16.7841,21.1847,0.7401,1351.3754,15.7141,1314.8932
+FD001,xgboost,individual_sensor_failure,sensor_4,1.0,42,fitted MinMax training minimum for failed sensor,16.7104,21.5254,0.7317,1097.3324,15.6404,1036.2271
+FD001,xgboost,measurement_bias,low,0.02,42,none,14.8168,19.849,0.7719,987.4168,13.7468,950.0852
+FD001,xgboost,measurement_bias,medium,0.05,42,none,15.0612,20.1738,0.7643,1018.3528,13.9912,982.4817
+FD001,xgboost,measurement_bias,high,0.1,42,none,14.9792,20.287,0.7617,1105.2035,13.9092,1071.5105
+FD002,xgboost,gaussian,clean,0.0,42,none,20.7099,28.9916,0.7094,11064.2013,13.2358,2499.8745
+FD002,xgboost,gaussian,low,0.01,42,none,31.053,44.0835,0.3281,605721.7022,23.5715,13503.7983
+FD002,xgboost,gaussian,medium,0.05,42,none,36.9949,50.0781,0.1329,906225.2992,29.5044,24901.2192
+FD002,xgboost,gaussian,high,0.1,42,none,41.2645,54.0419,-0.0098,1162152.4657,33.7702,33130.8459
+FD002,xgboost,dropout,5%,0.05,42,engine-local forward fill followed by 0.0 for leading missing values,23.0064,31.722,0.6521,44540.6549,15.5147,2880.5366
+FD002,xgboost,dropout,10%,0.1,42,engine-local forward fill followed by 0.0 for leading missing values,25.3699,34.8289,0.5806,50394.4977,17.9075,9661.2046
+FD002,xgboost,dropout,20%,0.2,42,engine-local forward fill followed by 0.0 for leading missing values,28.8847,40.4163,0.4352,297697.5875,21.4221,15981.1412
+FD002,xgboost,individual_sensor_failure,sensor_1,1.0,42,fitted MinMax training minimum for failed sensor,20.9853,29.4997,0.6991,11925.3608,13.4911,1873.8144
+FD002,xgboost,individual_sensor_failure,sensor_2,1.0,42,fitted MinMax training minimum for failed sensor,21.9359,29.8554,0.6918,12059.5533,14.4691,1913.2112
+FD002,xgboost,individual_sensor_failure,sensor_3,1.0,42,fitted MinMax training minimum for failed sensor,21.8565,29.9448,0.69,13171.5913,14.3972,4159.0665
+FD002,xgboost,measurement_bias,low,0.02,42,none,42.898,57.1856,-0.1307,1482725.5428,35.4038,33244.7402
+FD002,xgboost,measurement_bias,medium,0.05,42,none,47.3315,61.9323,-0.3262,1864317.5525,39.8373,52523.9224
+FD002,xgboost,measurement_bias,high,0.1,42,none,54.2181,69.1493,-0.6533,3647438.7583,46.7239,97431.751
+FD003,xgboost,gaussian,clean,0.0,42,none,15.4657,20.5105,0.7545,1603.5149,13.9394,1558.9321
+FD003,xgboost,gaussian,low,0.01,42,none,15.4502,20.7063,0.7498,1635.782,13.9093,1591.7957
+FD003,xgboost,gaussian,medium,0.05,42,none,15.4502,20.62,0.7519,1758.6327,13.907,1714.0264
+FD003,xgboost,gaussian,high,0.1,42,none,15.3128,20.0875,0.7645,1672.0058,13.7672,1623.3129
+FD003,xgboost,dropout,5%,0.05,42,engine-local forward fill followed by 0.0 for leading missing values,14.9495,19.9332,0.7681,1554.8767,13.4081,1516.5481
+FD003,xgboost,dropout,10%,0.1,42,engine-local forward fill followed by 0.0 for leading missing values,14.2189,19.2801,0.7831,1572.5657,12.7108,1539.2792
+FD003,xgboost,dropout,20%,0.2,42,engine-local forward fill followed by 0.0 for leading missing values,14.8998,20.1979,0.7619,1634.6192,13.3995,1598.4248
+FD003,xgboost,individual_sensor_failure,sensor_2,1.0,42,fitted MinMax training minimum for failed sensor,15.9329,20.5636,0.7532,1250.9793,14.393,1204.7307
+FD003,xgboost,individual_sensor_failure,sensor_3,1.0,42,fitted MinMax training minimum for failed sensor,16.3659,21.4264,0.7321,1967.5919,14.8852,1931.5918
+FD003,xgboost,individual_sensor_failure,sensor_4,1.0,42,fitted MinMax training minimum for failed sensor,15.8871,20.4862,0.7551,1437.5026,14.4004,1388.8722
+FD003,xgboost,measurement_bias,low,0.02,42,none,15.1726,20.6384,0.7514,1752.4318,13.6777,1708.6802
+FD003,xgboost,measurement_bias,medium,0.05,42,none,14.7855,20.1356,0.7634,1526.8167,13.2539,1485.8796
+FD003,xgboost,measurement_bias,high,0.1,42,none,14.3815,19.5875,0.7761,1217.3244,12.8508,1175.9781
+FD004,xgboost,gaussian,clean,0.0,42,none,22.9116,30.5988,0.6851,8571.5777,14.23,2788.429
+FD004,xgboost,gaussian,low,0.01,42,none,40.0502,51.7604,0.0988,563006.6182,31.3606,60936.9571
+FD004,xgboost,gaussian,medium,0.05,42,none,45.6144,57.8476,-0.1256,1231584.5011,36.9234,97490.2561
+FD004,xgboost,gaussian,high,0.1,42,none,49.2296,61.1496,-0.2578,1334430.3547,40.536,113963.6185
+FD004,xgboost,dropout,5%,0.05,42,engine-local forward fill followed by 0.0 for leading missing values,24.0278,32.0246,0.655,17338.9352,15.4051,10273.2459
+FD004,xgboost,dropout,10%,0.1,42,engine-local forward fill followed by 0.0 for leading missing values,25.6481,34.3854,0.6023,33397.4881,17.0299,20375.0708
+FD004,xgboost,dropout,20%,0.2,42,engine-local forward fill followed by 0.0 for leading missing values,29.014,38.2169,0.5087,46572.2677,20.4073,22026.8812
+FD004,xgboost,individual_sensor_failure,sensor_1,1.0,42,fitted MinMax training minimum for failed sensor,22.9928,30.567,0.6857,8971.067,14.4042,3307.4732
+FD004,xgboost,individual_sensor_failure,sensor_2,1.0,42,fitted MinMax training minimum for failed sensor,23.9633,30.6147,0.6847,8416.8224,15.6421,3443.4696
+FD004,xgboost,individual_sensor_failure,sensor_3,1.0,42,fitted MinMax training minimum for failed sensor,23.6444,31.906,0.6576,10518.1737,14.9589,2741.7003
+FD004,xgboost,measurement_bias,low,0.02,42,none,45.1696,60.7752,-0.2425,1408202.7165,36.4761,50602.919
+FD004,xgboost,measurement_bias,medium,0.05,42,none,48.086,64.2053,-0.3867,2184819.8004,39.3924,78703.3045
+FD004,xgboost,measurement_bias,high,0.1,42,none,53.1118,69.1228,-0.6072,2773157.8724,44.4182,113906.3055

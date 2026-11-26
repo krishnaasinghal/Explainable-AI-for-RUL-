@@ -49,6 +49,13 @@ def get_dataset_info(dataset_id: str) -> dict:
         ),
     }
 
+    dataset_descriptions = {
+        "FD001": {"operating_conditions": 1, "fault_modes": ["HPC degradation"]},
+        "FD002": {"operating_conditions": 6, "fault_modes": ["HPC degradation"]},
+        "FD003": {"operating_conditions": 1, "fault_modes": ["HPC degradation", "Fan degradation"]},
+        "FD004": {"operating_conditions": 6, "fault_modes": ["HPC degradation", "Fan degradation"]},
+    }
+
     return {
         "dataset_id": dataset_id,
         "n_train_engines": train_engines,
@@ -60,6 +67,8 @@ def get_dataset_info(dataset_id: str) -> dict:
         "n_sensors": 21,
         "n_op_settings": 3,
         "cycle_stats": cycle_stats,
+        "operating_conditions": dataset_descriptions[dataset_id]["operating_conditions"],
+        "fault_modes": dataset_descriptions[dataset_id]["fault_modes"],
     }
 
 

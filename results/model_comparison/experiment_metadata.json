@@ -1,0 +1,18 @@
+{
+  "experiment": "model_comparison",
+  "timestamp": "2026-11-26T18:12:34.404105+00:00",
+  "seed": 42,
+  "datasets": [
+    "FD001",
+    "FD002",
+    "FD003",
+    "FD004"
+  ],
+  "models": [
+    "linear_regression",
+    "random_forest",
+    "xgboost"
+  ],
+  "test_protocol": "last observed cycle per test engine",
+  "target_protocol": "raw supplied RUL and capped-at-125"
+}

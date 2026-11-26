@@ -1,0 +1,21 @@
+{
+  "experiment": "sensor_robustness",
+  "timestamp": "2026-11-26T18:50:41.148832+00:00",
+  "seed": 42,
+  "datasets": [
+    "FD001",
+    "FD002",
+    "FD003",
+    "FD004"
+  ],
+  "corruption_types": [
+    "clean",
+    "gaussian_noise",
+    "dropout",
+    "individual_sensor_failure",
+    "measurement_bias"
+  ],
+  "missing_treatment": "engine-local forward fill; zero fill for leading missing values",
+  "rolling_features": "generated after corruption",
+  "limitation": "synthetic perturbations may create sensor combinations not observed in operation"
+}
