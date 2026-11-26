@@ -1,0 +1,28 @@
+{
+  "dataset_id": "FD002",
+  "model_type": "xgboost",
+  "validation": {
+    "mae": 14.4969,
+    "rmse": 19.7944,
+    "r2": 0.7756,
+    "mean_error": 2.9292,
+    "std_error": 19.5765,
+    "median_error": -0.5225,
+    "max_overestimate": 84.3713,
+    "max_underestimate": -75.6977
+  },
+  "test": {
+    "mae": 20.7436,
+    "rmse": 28.9232,
+    "r2": 0.7108,
+    "mean_error": -6.065,
+    "std_error": 28.2801,
+    "median_error": -1.3182,
+    "max_overestimate": 62.2001,
+    "max_underestimate": -93.169
+  },
+  "n_train_samples": 43464,
+  "n_val_samples": 10295,
+  "n_test_engines": 259,
+  "training_time_seconds": 10.78
+}
